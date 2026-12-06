@@ -1,0 +1,43 @@
+name: Hydrate Clean Studio Bundle
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_url:
+        description: "HTTPS URL to clean studio_bundle.zip (zero secrets)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  hydrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download and extract clean bundle (excluding workflows)
+        env:
+          BUNDLE_URL: ${{ github.event.inputs.bundle_url }}
+        run: |
+          curl -fSL "$BUNDLE_URL" -o /tmp/studio_bundle.zip
+          unzip -o -x '.github/workflows/*' /tmp/studio_bundle.zip -d .
+          rm -f /tmp/studio_bundle.zip
+
+      - name: Verify zero secrets in repository
+        run: |
+          if grep -rnE "sk-fish-[A-Za-z0-9_-]{12,}|ghp_[A-Za-z0-9]{20,}" . --exclude-dir=.git --exclude=qa_verify.py; then
+            echo "ERROR: secret pattern detected!"
+            exit 1
+          fi
+          echo "Zero secrets verified."
+
+      - name: Commit clean source and audio assets to main
+        run: |
+          git config user.name "bradikinin-studio-bot"
+          git config user.email "studio-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "feat(ep01): add Bradikinin Vector Studio v7 engine, 15 procedural scenes, and clean audio assets"
+          git push origin main

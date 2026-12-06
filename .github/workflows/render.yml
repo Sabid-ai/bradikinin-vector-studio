@@ -1,0 +1,270 @@
+name: Bradikinin Vector Studio v7 Render Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      render_mode:
+        description: "preview_only (~90s contact sheets + 15s peak preview) | full_render (~3-4m 4-way sharded render + GitHub Release)"
+        required: true
+        default: "preview_only"
+        type: choice
+        options:
+          - preview_only
+          - full_render
+      episode_slug:
+        description: "Episode folder name under episodes/"
+        required: true
+        default: "the-two-lights-rule"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  preview_gate:
+    name: Gate A/B & 90s Visual Preview
+    if: ${{ github.event.inputs.render_mode == 'preview_only' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js with npm cache
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache Remotion Chromium browser
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/remotion
+            node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            remotion-browser-${{ runner.os }}-
+
+      - name: Install system & Python deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q numpy scipy pillow
+
+      - name: Install npm dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Ensure Remotion headless browser
+        run: npx remotion browser ensure
+
+      - name: Run Gate 0 Lint, Typecheck, Gate A & Gate B Spline Sweep
+        env:
+          EP_SLUG: ${{ github.event.inputs.episode_slug }}
+        run: |
+          python3 scripts/lint_script.py "episodes/${EP_SLUG}/script.json"
+          npm run typecheck
+          npm run audit:gate-a
+          npm run audit:gate-b
+
+      - name: Master spatial -14 LUFS audio
+        env:
+          EP_SLUG: ${{ github.event.inputs.episode_slug }}
+        run: python3 scripts/master_audio.py "episodes/${EP_SLUG}/script.json"
+
+      - name: Render labeled Gate B contact sheets (3 frames per scene)
+        env:
+          EP_SLUG: ${{ github.event.inputs.episode_slug }}
+        run: python3 scripts/generate_contact_sheets.py "episodes/${EP_SLUG}/script.json"
+
+      - name: Render 15-second peak-scene preview sample (Scene 11 mid-turn dip)
+        env:
+          EP_SLUG: ${{ github.event.inputs.episode_slug }}
+        run: |
+          npx remotion render "episodes/${EP_SLUG}/src/index.ts" EpisodeMain "episodes/${EP_SLUG}/qa/preview_video_only.mp4" --frames=6450-6899 --codec=h264 --crf=18 --pixel-format=yuv420p --image-format=jpeg --jpeg-quality=95 --concurrency=4
+          ffmpeg -y -i "episodes/${EP_SLUG}/qa/preview_video_only.mp4" -ss 215.0 -t 15.0 -i "episodes/${EP_SLUG}/audio/master_mix.wav" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart "episodes/${EP_SLUG}/qa/preview_sample.mp4"
+
+      - name: Upload Preview Gate Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-pack-${{ github.event.inputs.episode_slug }}
+          path: |
+            episodes/${{ github.event.inputs.episode_slug }}/qa/contact_sheet_part*.png
+            episodes/${{ github.event.inputs.episode_slug }}/qa/preview_sample.mp4
+
+  render_shard:
+    name: Render Shard ${{ matrix.shard }}
+    if: ${{ github.event.inputs.render_mode == 'full_render' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js with npm cache
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache Remotion Chromium browser
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/remotion
+            node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            remotion-browser-${{ runner.os }}-
+
+      - name: Install npm dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Ensure Remotion headless browser
+        run: npx remotion browser ensure
+
+      - name: Render shard frames
+        env:
+          EP_SLUG: ${{ github.event.inputs.episode_slug }}
+          SHARD_IDX: ${{ matrix.shard }}
+        run: |
+          mkdir -p "episodes/${EP_SLUG}/qa/shards"
+          RANGE=$(python3 scripts/compute_shard_range.py "episodes/${EP_SLUG}/script.json" "${SHARD_IDX}" 4)
+          echo "Rendering shard ${SHARD_IDX}: frames ${RANGE}"
+          npx remotion render "episodes/${EP_SLUG}/src/index.ts" EpisodeMain "episodes/${EP_SLUG}/qa/shards/shard_${SHARD_IDX}.mp4" --frames="${RANGE}" --codec=h264 --crf=18 --pixel-format=yuv420p --image-format=jpeg --jpeg-quality=95 --concurrency=4
+
+      - name: Upload shard artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: episodes/${{ github.event.inputs.episode_slug }}/qa/shards/shard_${{ matrix.shard }}.mp4
+
+  merge_and_publish:
+    name: Merge, Master, Gate C QA & Publish Release
+    needs: render_shard
+    if: ${{ github.event.inputs.render_mode == 'full_render' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js with npm cache
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache Remotion Chromium browser
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/remotion
+            node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            remotion-browser-${{ runner.os }}-
+
+      - name: Install system & Python deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q numpy scipy pillow
+
+      - name: Install npm dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Ensure Remotion headless browser
+        run: npx remotion browser ensure
+
+      - name: Download all 4 rendered shards
+        uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: downloaded_shards
+          merge-multiple: true
+
+      - name: Lossless FFmpeg shard concatenation
+        env:
+          EP_SLUG: ${{ github.event.inputs.episode_slug }}
+        run: |
+          mkdir -p "episodes/${EP_SLUG}/output"
+          printf "file '%s/downloaded_shards/shard_0.mp4'\n" "$PWD" > shards.txt
+          printf "file '%s/downloaded_shards/shard_1.mp4'\n" "$PWD" >> shards.txt
+          printf "file '%s/downloaded_shards/shard_2.mp4'\n" "$PWD" >> shards.txt
+          printf "file '%s/downloaded_shards/shard_3.mp4'\n" "$PWD" >> shards.txt
+          ffmpeg -y -f concat -safe 0 -i shards.txt -c copy "episodes/${EP_SLUG}/output/video_raw.mp4"
+
+      - name: Spatial 2-pass -14 LUFS audio mastering
+        env:
+          EP_SLUG: ${{ github.event.inputs.episode_slug }}
+        run: python3 scripts/master_audio.py "episodes/${EP_SLUG}/script.json"
+
+      - name: Gate C Mandatory QA & Final Muxing
+        env:
+          EP_SLUG: ${{ github.event.inputs.episode_slug }}
+        run: python3 scripts/qa_verify.py "episodes/${EP_SLUG}/script.json"
+
+      - name: Render A/B 1280x720 Thumbnails, Contact Sheets & 35s 9:16 Teaser Short
+        env:
+          EP_SLUG: ${{ github.event.inputs.episode_slug }}
+        run: |
+          npx remotion still "episodes/${EP_SLUG}/src/index.ts" ThumbnailA "episodes/${EP_SLUG}/output/thumbnail_a.png" --image-format=png --log=error
+          npx remotion still "episodes/${EP_SLUG}/src/index.ts" ThumbnailB "episodes/${EP_SLUG}/output/thumbnail_b.png" --image-format=png --log=error
+          npx remotion render "episodes/${EP_SLUG}/src/index.ts" TeaserShort9x16 "episodes/${EP_SLUG}/output/teaser_video_only.mp4" --codec=h264 --crf=18 --pixel-format=yuv420p --image-format=jpeg --jpeg-quality=95 --concurrency=4
+          ffmpeg -y -i "episodes/${EP_SLUG}/output/teaser_video_only.mp4" -ss 0 -t 35 -i "episodes/${EP_SLUG}/audio/master_mix.wav" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart "episodes/${EP_SLUG}/output/teaser_short_9x16.mp4"
+          python3 scripts/generate_contact_sheets.py "episodes/${EP_SLUG}/script.json"
+          python3 scripts/build_metadata.py "episodes/${EP_SLUG}/script.json"
+
+      - name: Upload Complete Publish Pack Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: publish-pack-${{ github.event.inputs.episode_slug }}
+          path: |
+            episodes/${{ github.event.inputs.episode_slug }}/output/final_video.mp4
+            episodes/${{ github.event.inputs.episode_slug }}/output/teaser_short_9x16.mp4
+            episodes/${{ github.event.inputs.episode_slug }}/output/thumbnail_a.png
+            episodes/${{ github.event.inputs.episode_slug }}/output/thumbnail_b.png
+            episodes/${{ github.event.inputs.episode_slug }}/output/subtitles.srt
+            episodes/${{ github.event.inputs.episode_slug }}/output/metadata.json
+            episodes/${{ github.event.inputs.episode_slug }}/output/credits.txt
+            episodes/${{ github.event.inputs.episode_slug }}/qa/contact_sheet_part*.png
+            episodes/${{ github.event.inputs.episode_slug }}/qa/qa_report.json
+
+      - name: Publish GitHub Release with Complete Deliverables
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EP_SLUG: ${{ github.event.inputs.episode_slug }}
+        run: |
+          TAG="ep01-${EP_SLUG}-v1"
+          gh release delete "${TAG}" --yes 2>/dev/null || true
+          git push origin ":refs/tags/${TAG}" 2>/dev/null || true
+          gh release create "${TAG}" \
+            --title "Episode 01 — If Your Bedroom Door Is Cracked Open at 2:47 A.M." \
+            --notes "Complete Bradikinin Vector Studio (v7) mastered release pack (100% procedural 2D SVG via Remotion, Fish Audio s3-pro-free Deep Voice, CC0-first Freesound API v2 house foley, 2-pass linear -14 LUFS audio master, 4-Gate QA verified)." \
+            "episodes/${EP_SLUG}/output/final_video.mp4" \
+            "episodes/${EP_SLUG}/output/teaser_short_9x16.mp4" \
+            "episodes/${EP_SLUG}/output/thumbnail_a.png" \
+            "episodes/${EP_SLUG}/output/thumbnail_b.png" \
+            "episodes/${EP_SLUG}/output/subtitles.srt" \
+            "episodes/${EP_SLUG}/output/metadata.json" \
+            "episodes/${EP_SLUG}/output/credits.txt" \
+            "episodes/${EP_SLUG}/qa/contact_sheet_part1.png" \
+            "episodes/${EP_SLUG}/qa/contact_sheet_part2.png" \
+            "episodes/${EP_SLUG}/qa/qa_report.json"
