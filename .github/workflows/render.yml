@@ -229,7 +229,7 @@ jobs:
           npx remotion still "episodes/${EP_SLUG}/src/index.ts" ThumbnailB "episodes/${EP_SLUG}/output/thumbnail_b.png" --image-format=png --log=error
           npx remotion render "episodes/${EP_SLUG}/src/index.ts" TeaserShort9x16 "episodes/${EP_SLUG}/output/teaser_video_only.mp4" --codec=h264 --crf=18 --pixel-format=yuv420p --image-format=jpeg --jpeg-quality=95 --concurrency=4
           ffmpeg -y -i "episodes/${EP_SLUG}/output/teaser_video_only.mp4" -ss 0 -t 35 -i "episodes/${EP_SLUG}/audio/master_mix.wav" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart "episodes/${EP_SLUG}/output/teaser_short_9x16.mp4"
-          python3 scripts/generate_contact_sheets.py "episodes/${EP_SLUG}/script.json"
+          python3 scripts/generate_contact_sheets.py "episodes/${EP_SLUG}/script.json" --from-video "episodes/${EP_SLUG}/output/final_video.mp4"
           python3 scripts/build_metadata.py "episodes/${EP_SLUG}/script.json"
 
       - name: Upload Complete Publish Pack Artifact

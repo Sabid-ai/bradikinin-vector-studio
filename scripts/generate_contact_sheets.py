@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Render 3 frames per scene (20%, 50%, 80%) and stitch labeled contact sheets with S01..S15 stamped OUTSIDE the frame margin."""
+"""Render 3 frames per scene (20%, 50%, 80%) and stitch labeled contact sheets with S01..S15 stamped OUTSIDE the frame margin.
+Supports --from-video <final_video.mp4> for ~2s extraction during full_render packaging.
+"""
 import json
 import subprocess
 import sys
@@ -8,6 +10,10 @@ from PIL import Image, ImageDraw, ImageFont
 
 def main():
     script_path = Path(sys.argv[1])
+    from_video = None
+    if "--from-video" in sys.argv:
+        from_video = Path(sys.argv[sys.argv.index("--from-video") + 1])
+
     ep_dir = script_path.parent
     entry = ep_dir / "src" / "index.ts"
     qa_dir = ep_dir / "qa"
@@ -15,9 +21,9 @@ def main():
     stills_dir.mkdir(parents=True, exist_ok=True)
 
     data = json.loads(script_path.read_text(encoding="utf-8"))
+    fps = float(data.get("fps", 30))
     scenes = data["scenes"]
 
-    # Render 3 stills per scene using Remotion still CLI (fast JPEG 90)
     still_rows = []
     for scene in scenes:
         sid = scene["id"]
@@ -31,7 +37,13 @@ def main():
         row_paths = []
         for idx, fr in enumerate(sample_frames):
             out_img = stills_dir / f"{sid}_{idx}.jpg"
-            if not out_img.exists():
+            if from_video and from_video.exists():
+                t_sec = fr / fps
+                subprocess.run([
+                    "ffmpeg", "-y", "-ss", f"{t_sec:.3f}", "-i", str(from_video),
+                    "-frames:v", "1", "-q:v", "3", str(out_img)
+                ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            elif not out_img.exists():
                 subprocess.run([
                     "npx", "remotion", "still", str(entry), "EpisodeMain", str(out_img),
                     "--frame", str(fr), "--image-format=jpeg", "--jpeg-quality=90", "--log=error"
@@ -40,8 +52,6 @@ def main():
         still_rows.append((sid, scene["title"], row_paths))
         print(f"  [still] {sid}: frames {sample_frames}", flush=True)
 
-    # Stitch into 2 crisp contact sheets (Part 1: S01..S08, Part 2: S09..S15)
-    # Stamp S01..S15 + frame numbers cleanly OUTSIDE the image frame in top/left margin!
     thumb_w, thumb_h = 560, 315
     margin_left = 135
     margin_top = 42
@@ -69,7 +79,6 @@ def main():
 
         for r_idx, (sid, title, items) in enumerate(rows):
             y0 = margin_top + r_idx * (thumb_h + row_header_h + pad)
-            # Label strictly OUTSIDE image frames in the dark left & top margin
             draw.text((16, y0 + row_header_h + thumb_h // 2 - 14), sid, fill=(243, 230, 207), font=font)
             draw.text((margin_left + pad, y0 + 4), f"{sid} — {title}", fill=(160, 182, 204), font=font_sm)
 
