@@ -1,5 +1,24 @@
 {
   "studio": "Bradikinin Vector Studio",
   "version": "v7",
-  "episodes": []
+  "episodes": [
+    {
+      "episode_number": 1,
+      "slug": "the-two-lights-rule",
+      "title": "If Your Bedroom Door Is Cracked Open at 2:47 A.M.",
+      "release_tag": "ep01-the-two-lights-rule-v1",
+      "release_url": "https://github.com/Sabid-ai/bradikinin-vector-studio/releases/tag/ep01-the-two-lights-rule-v1",
+      "duration_sec": 316.1,
+      "ending_type": "Hidden Purpose",
+      "mid_turn": "Quiet Narrator Slip",
+      "anchor": "Old hound Milo sleeping on the lit bedside rug",
+      "rooms": [
+        "bedroom",
+        "upper_hallway",
+        "stairwell"
+      ],
+      "closing_line": "If you hear a tiny click inside the glass, do not close your eyes.",
+      "published_at": "2026-12-06T06:54:31Z"
+    }
+  ]
 }
