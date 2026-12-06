@@ -1,0 +1,27 @@
+{
+  "name": "bradikinin-vector-studio",
+  "version": "7.0.0",
+  "private": true,
+  "description": "Bradikinin Vector Studio (v7) — Procedural 2D SVG nighttime survival horror briefings using OpenMontage conventions and Remotion",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "audit:gate-a": "tsx episodes/the-two-lights-rule/src/qa/geometryAudit.ts",
+    "audit:gate-b": "tsx episodes/the-two-lights-rule/src/qa/geometryAudit.ts --post-anim",
+    "render:preview": "remotion render episodes/the-two-lights-rule/src/index.ts EpisodeMain episodes/the-two-lights-rule/qa/preview_sample.mp4",
+    "render:main": "remotion render episodes/the-two-lights-rule/src/index.ts EpisodeMain episodes/the-two-lights-rule/output/video_raw.mp4",
+    "render:teaser": "remotion render episodes/the-two-lights-rule/src/index.ts TeaserShort9x16 episodes/the-two-lights-rule/output/teaser_short_9x16.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

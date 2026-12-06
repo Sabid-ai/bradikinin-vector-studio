@@ -1,0 +1,32 @@
+=== AUDIO CREDITS & LICENSES ===
+Voiceover: Synthesized via Fish Audio (s3-pro-free, Deep Voice).
+Original Procedural Score: Evolving D-Minor Sub-Drone synthesized in-house.
+Visuals: 100% Procedural 2D SVG Vector Animation built in Remotion (zero stock media, zero AI image gen).
+
+Freesound CC-BY Attribution:
+- "Creaking_Floor_Low_Tone.wav" by ConnorM94 (https://freesound.org/people/ConnorM94/sounds/386873/) — http://creativecommons.org/licenses/by/3.0/
+
+Freesound CC0 (Public Domain) House Foley & Ambience:
+- "ooooo + Chorus and Reverb" by Fupicat (https://freesound.org/people/Fupicat/sounds/607205/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "Postapocalyptic Drone" by Breviceps (https://freesound.org/people/Breviceps/sounds/452999/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "rain_loop.wav" by Krokulator (https://freesound.org/people/Krokulator/sounds/679176/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "DOOR CREAKS CLOSES RATTLES 4.wav" by HowardV (https://freesound.org/people/HowardV/sounds/393797/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "Jacket/Cloth Rustle 3" by brandondelehoy (https://freesound.org/people/brandondelehoy/sounds/494789/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "Furniture Door - Open close" by Vrymaa (https://freesound.org/people/Vrymaa/sounds/797575/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "Desk Lamp Switch On" by jashngooyen (https://freesound.org/people/jashngooyen/sounds/556765/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "Rolling Curtain" by j1987 (https://freesound.org/people/j1987/sounds/237050/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "Night Wind Chimes" by itsgabbo (https://freesound.org/people/itsgabbo/sounds/667173/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "coins - in cloth 08.wav" by Anthousai (https://freesound.org/people/Anthousai/sounds/336576/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "Soft Fabric Rustle" by IENBA (https://freesound.org/people/IENBA/sounds/850705/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "Fall/Landing on creaking wooden floor" by Squirrel_404 (https://freesound.org/people/Squirrel_404/sounds/795898/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "Tea_Stir.wav" by sidequesting (https://freesound.org/people/sidequesting/sounds/494083/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "SFX2 - rocking chair creak.wav" by JK129645 (https://freesound.org/people/JK129645/sounds/547466/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "Wood Creak Single V9" by Rudmer_Rotteveel (https://freesound.org/people/Rudmer_Rotteveel/sounds/506664/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "Switch/Click noise" by Nickisawsome74 (https://freesound.org/people/Nickisawsome74/sounds/667083/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "AC-buzz 02" by unfa (https://freesound.org/people/unfa/sounds/222679/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "A small sewing factory across a street in Sri Lanka" by florianreichelt (https://freesound.org/people/florianreichelt/sounds/423448/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "Car driving above an old sewage tunnel" by f-r-a-g-i-l-e (https://freesound.org/people/f-r-a-g-i-l-e/sounds/506269/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "Fabric_Foley_1" by Mediasaur (https://freesound.org/people/Mediasaur/sounds/789038/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "Wooden stick and glass.wav" by abstraktgeneriert (https://freesound.org/people/abstraktgeneriert/sounds/348958/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "Rock Dropped on Stone 1_2" by Joao_Janz (https://freesound.org/people/Joao_Janz/sounds/504389/) — http://creativecommons.org/publicdomain/zero/1.0/
+- "substation1.wav" by AGC66 (https://freesound.org/people/AGC66/sounds/395223/) — http://creativecommons.org/publicdomain/zero/1.0/

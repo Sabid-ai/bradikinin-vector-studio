@@ -1,0 +1,2377 @@
+{
+  "slug": "the-two-lights-rule",
+  "title": "If Your Bedroom Door Is Cracked Open at 2:47 A.M.",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "ending_type": "Hidden Purpose",
+  "mid_turn": "Quiet Narrator Slip",
+  "anchor": "Old hound Milo sleeping on the lit bedside rug",
+  "rooms": [
+    "bedroom",
+    "upper_hallway",
+    "stairwell"
+  ],
+  "hidden_logic": "The thing inside the house is never outside in the hallway; it is already inside your bedroom flattened inside the dark strip underneath your bed and wardrobe, and it can only stand up and reach you through one unbroken shadow. Crossing a warm bedside lamp with cold moonlight from the open curtains and cracked door breaks up the oak floor shadows and pins it flat until the warm bulb burns out.",
+  "easter_egg": {
+    "scene_id": "S04",
+    "description": "Before the bedside lamp switches on, four thin pitch-black shadow fingers peek half an inch out from beneath the tall wardrobe beside the bed and pull silently back the instant warm tungsten light hits the floorboards. Never mentioned by the narrator."
+  },
+  "clues": [
+    {
+      "id": "clue_two_lights",
+      "planted_in": "S04",
+      "paid_off_in": "S13",
+      "visual_prop": "bedside_lamp_and_open_window"
+    },
+    {
+      "id": "clue_dog_gaze",
+      "planted_in": "S06",
+      "paid_off_in": "S13",
+      "visual_prop": "dog_milo_on_rug"
+    },
+    {
+      "id": "clue_lamp_chain",
+      "planted_in": "S09",
+      "paid_off_in": "S13",
+      "visual_prop": "brass_lamp_pull_chain"
+    }
+  ],
+  "voice_config": {
+    "provider": "fish_audio",
+    "model": "s3-pro-free",
+    "voice_id": "e422370a73e4439b8ccc10d58b78819b",
+    "voice_name": "Deep Voice",
+    "format": "mp3",
+    "normalize": true,
+    "gain_boost": 1.5
+  },
+  "scenes": [
+    {
+      "id": "S01",
+      "component": "Scene01_ColdOpen",
+      "act": 1,
+      "beat_type": "cold_open",
+      "title": "2:47 A.M. \u2014 The Door Wedge",
+      "tension": 0.35,
+      "tts_speed": 0.95,
+      "shot_size": "establishing",
+      "camera_move": "lateral_dolly",
+      "foreground_prop": "bedpost_left",
+      "hero_hook": "Rain taps the glass as the bedroom door widens silently, spilling a silver moonlit wedge across 2.5D oak floorboards.",
+      "padding_before_sec": 0.25,
+      "padding_after_sec": 0.35,
+      "narration": "It is 2:47 a.m., and rain taps on your bedroom glass. A thin wedge of moonlight slices across your oak floor. You shut your door before bed. You always do. Watch that silver strip on the wood. If it widens without a creak, do not ask who is awake.",
+      "sfx_plan": [
+        {
+          "id": "s01_rain_tap",
+          "query": "rain on window glass soft night",
+          "offset_sec": 0.05,
+          "pan": 0.35,
+          "gain_db": -16,
+          "impact_physics": false
+        },
+        {
+          "id": "s01_door_slip",
+          "query": "quiet wooden door latch click",
+          "offset_sec": 6.5,
+          "pan": -0.35,
+          "gain_db": -15,
+          "impact_physics": true
+        }
+      ],
+      "start_frame": 0,
+      "duration_frames": 627,
+      "start_sec": 0.0,
+      "duration_sec": 20.9,
+      "voice_clips": [
+        {
+          "clip_id": "S01",
+          "file": "audio/voice/S01.mp3",
+          "local_start_sec": 0.25,
+          "global_start_sec": 0.25,
+          "duration_sec": 20.297,
+          "speed": 0.95
+        }
+      ],
+      "captions": [
+        {
+          "local_start_sec": 0.25,
+          "local_end_sec": 5.43,
+          "start_frame": 8,
+          "end_frame": 163,
+          "global_start_sec": 0.25,
+          "global_end_sec": 5.43,
+          "text": "It is 2:47 a.m., and rain taps on your bedroom glass.",
+          "lines": [
+            "It is 2:47 a.m., and rain taps on your",
+            "bedroom glass."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 6.21,
+          "local_end_sec": 9.69,
+          "start_frame": 186,
+          "end_frame": 291,
+          "global_start_sec": 6.21,
+          "global_end_sec": 9.69,
+          "text": "A thin wedge of moonlight slices across your oak floor.",
+          "lines": [
+            "A thin wedge of moonlight slices across",
+            "your oak floor."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 10.35,
+          "local_end_sec": 11.99,
+          "start_frame": 310,
+          "end_frame": 360,
+          "global_start_sec": 10.35,
+          "global_end_sec": 11.99,
+          "text": "You shut your door before bed.",
+          "lines": [
+            "You shut your door before bed."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 12.33,
+          "local_end_sec": 13.43,
+          "start_frame": 370,
+          "end_frame": 403,
+          "global_start_sec": 12.33,
+          "global_end_sec": 13.43,
+          "text": "You always do.",
+          "lines": [
+            "You always do."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 13.87,
+          "local_end_sec": 15.95,
+          "start_frame": 416,
+          "end_frame": 478,
+          "global_start_sec": 13.87,
+          "global_end_sec": 15.95,
+          "text": "Watch that silver strip on the wood.",
+          "lines": [
+            "Watch that silver strip on the wood."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 16.39,
+          "local_end_sec": 20.27,
+          "start_frame": 492,
+          "end_frame": 608,
+          "global_start_sec": 16.39,
+          "global_end_sec": 20.27,
+          "text": "If it widens without a creak, do not ask who is awake.",
+          "lines": [
+            "If it widens without a creak, do not ask",
+            "who is awake."
+          ],
+          "is_peak": false
+        }
+      ],
+      "sfx": [
+        {
+          "id": "s01_rain_tap",
+          "scene_id": "S01",
+          "file": "audio/sfx/s01_rain_tap.mp3",
+          "local_sec": 0.05,
+          "global_sec": 0.05,
+          "pan": 0.35,
+          "gain_db": -16.0,
+          "impact_physics": false
+        },
+        {
+          "id": "s01_door_slip",
+          "scene_id": "S01",
+          "file": "audio/sfx/s01_door_slip.mp3",
+          "local_sec": 6.5,
+          "global_sec": 6.5,
+          "pan": -0.35,
+          "gain_db": -15.0,
+          "impact_physics": true
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "component": "Scene02_Rule1_DoorWedge",
+      "act": 2,
+      "beat_type": "rule_1",
+      "title": "Rule 1 \u2014 Leave the Gap Alone",
+      "tension": 0.4,
+      "tts_speed": 0.95,
+      "shot_size": "domestic_medium",
+      "camera_move": "slow_push",
+      "foreground_prop": "curtain_edge_right",
+      "hero_hook": "Silhouette sits up toward the cracked door, hesitates over the cold floor, and pulls bare feet back under the blanket.",
+      "padding_before_sec": 0.15,
+      "padding_after_sec": 0.35,
+      "narration": "Rule one. Do not get up to push that door shut. It looks simple. Two steps across the wood, one shove, turn the lock. Everyone tries it the first night. Stay under the blanket and leave the gap alone. Stepping barefoot onto the dark floor is your fastest mistake.",
+      "sfx_plan": [
+        {
+          "id": "s02_bed_rustle",
+          "query": "bed sheets fabric movement quiet",
+          "offset_sec": 4.2,
+          "pan": 0.15,
+          "gain_db": -16,
+          "impact_physics": false
+        }
+      ],
+      "start_frame": 627,
+      "duration_frames": 617,
+      "start_sec": 20.9,
+      "duration_sec": 20.567,
+      "voice_clips": [
+        {
+          "clip_id": "S02",
+          "file": "audio/voice/S02.mp3",
+          "local_start_sec": 0.15,
+          "global_start_sec": 21.05,
+          "duration_sec": 20.036,
+          "speed": 0.95
+        }
+      ],
+      "captions": [
+        {
+          "local_start_sec": 0.15,
+          "local_end_sec": 4.21,
+          "start_frame": 631,
+          "end_frame": 753,
+          "global_start_sec": 21.05,
+          "global_end_sec": 25.11,
+          "text": "Rule one. Do not get up to push that door shut.",
+          "lines": [
+            "Rule one. Do not get up to push that door",
+            "shut."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 4.73,
+          "local_end_sec": 5.83,
+          "start_frame": 769,
+          "end_frame": 802,
+          "global_start_sec": 25.63,
+          "global_end_sec": 26.73,
+          "text": "It looks simple.",
+          "lines": [
+            "It looks simple."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 6.25,
+          "local_end_sec": 9.61,
+          "start_frame": 815,
+          "end_frame": 915,
+          "global_start_sec": 27.15,
+          "global_end_sec": 30.51,
+          "text": "Two steps across the wood, one shove, turn the lock.",
+          "lines": [
+            "Two steps across the wood, one shove, turn",
+            "the lock."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 10.37,
+          "local_end_sec": 11.989,
+          "start_frame": 938,
+          "end_frame": 987,
+          "global_start_sec": 31.27,
+          "global_end_sec": 32.889,
+          "text": "Everyone tries it the first night.",
+          "lines": [
+            "Everyone tries it the first night."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 12.65,
+          "local_end_sec": 15.45,
+          "start_frame": 1007,
+          "end_frame": 1091,
+          "global_start_sec": 33.55,
+          "global_end_sec": 36.35,
+          "text": "Stay under the blanket and leave the gap alone.",
+          "lines": [
+            "Stay under the blanket and leave the gap",
+            "alone."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 16.15,
+          "local_end_sec": 19.85,
+          "start_frame": 1111,
+          "end_frame": 1222,
+          "global_start_sec": 37.05,
+          "global_end_sec": 40.75,
+          "text": "Stepping barefoot onto the dark floor is your fastest mistake.",
+          "lines": [
+            "Stepping barefoot onto the dark floor is",
+            "your fastest mistake."
+          ],
+          "is_peak": false
+        }
+      ],
+      "sfx": [
+        {
+          "id": "s02_bed_rustle",
+          "scene_id": "S02",
+          "file": "audio/sfx/s02_bed_rustle.mp3",
+          "local_sec": 4.2,
+          "global_sec": 25.1,
+          "pan": 0.15,
+          "gain_db": -16.0,
+          "impact_physics": false
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "component": "Scene03_Rule1_FloorStrip",
+      "act": 2,
+      "beat_type": "rule_1_detail",
+      "title": "Watch the Silver Floor Strip",
+      "tension": 0.42,
+      "tts_speed": 0.95,
+      "shot_size": "low_angle_macro",
+      "camera_move": "lateral_dolly",
+      "foreground_prop": "doorframe_left",
+      "hero_hook": "Low floor-level view down glistening 2.5D oak planks cut cleanly in two by the pale silver doorway beam.",
+      "padding_before_sec": 0.15,
+      "padding_after_sec": 0.35,
+      "narration": "Watch the doorway light instead. See how the silver strip cuts straight across the oak planks. Keep your feet tucked high on the mattress. While that pale line crosses the wood, your floor stays split in two. Something wants you standing up to block it.",
+      "sfx_plan": [
+        {
+          "id": "s03_wood_settle",
+          "query": "single wooden floorboard creak subtle",
+          "offset_sec": 7.5,
+          "pan": -0.25,
+          "gain_db": -15,
+          "impact_physics": true
+        }
+      ],
+      "start_frame": 1244,
+      "duration_frames": 532,
+      "start_sec": 41.467,
+      "duration_sec": 17.733,
+      "voice_clips": [
+        {
+          "clip_id": "S03",
+          "file": "audio/voice/S03.mp3",
+          "local_start_sec": 0.15,
+          "global_start_sec": 41.617,
+          "duration_sec": 17.215,
+          "speed": 0.95
+        }
+      ],
+      "captions": [
+        {
+          "local_start_sec": 0.15,
+          "local_end_sec": 2.17,
+          "start_frame": 1248,
+          "end_frame": 1309,
+          "global_start_sec": 41.617,
+          "global_end_sec": 43.637,
+          "text": "Watch the doorway light instead.",
+          "lines": [
+            "Watch the doorway light instead."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 2.79,
+          "local_end_sec": 6.31,
+          "start_frame": 1328,
+          "end_frame": 1433,
+          "global_start_sec": 44.257,
+          "global_end_sec": 47.777,
+          "text": "See how the silver strip cuts straight across the oak planks.",
+          "lines": [
+            "See how the silver strip cuts straight",
+            "across the oak planks."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 7.01,
+          "local_end_sec": 9.058,
+          "start_frame": 1454,
+          "end_frame": 1516,
+          "global_start_sec": 48.477,
+          "global_end_sec": 50.524,
+          "text": "Keep your feet tucked high on the mattress.",
+          "lines": [
+            "Keep your feet tucked high on the",
+            "mattress."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 9.65,
+          "local_end_sec": 14.41,
+          "start_frame": 1534,
+          "end_frame": 1676,
+          "global_start_sec": 51.117,
+          "global_end_sec": 55.877,
+          "text": "While that pale line crosses the wood, your floor stays split in two.",
+          "lines": [
+            "While that pale line crosses the wood,",
+            "your floor stays split in two."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 15.11,
+          "local_end_sec": 17.205,
+          "start_frame": 1697,
+          "end_frame": 1760,
+          "global_start_sec": 56.577,
+          "global_end_sec": 58.672,
+          "text": "Something wants you standing up to block it.",
+          "lines": [
+            "Something wants you standing up to block",
+            "it."
+          ],
+          "is_peak": false
+        }
+      ],
+      "sfx": [
+        {
+          "id": "s03_wood_settle",
+          "scene_id": "S03",
+          "file": "audio/sfx/s03_wood_settle.mp3",
+          "local_sec": 7.5,
+          "global_sec": 48.967,
+          "pan": -0.25,
+          "gain_db": -15.0,
+          "impact_physics": true
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "component": "Scene04_Rule2_WaitWhat",
+      "act": 2,
+      "beat_type": "rule_2_wait_what",
+      "title": "Rule 2 \u2014 Turn On the Lamp, Open the Curtains",
+      "tension": 0.46,
+      "tts_speed": 0.95,
+      "shot_size": "domestic_medium",
+      "camera_move": "lateral_dolly",
+      "foreground_prop": "none",
+      "hero_hook": "IK hand clicks warm bedside lamp on and pulls curtains wide open as unspoken shadow fingers retreat under the wardrobe.",
+      "padding_before_sec": 0.15,
+      "padding_after_sec": 0.35,
+      "narration": "Rule two sounds backwards, and every nerve will fight it. Turn your bedside lamp on, then slowly pull your curtains wide open. Wait. Why light up your room when something is in the house? I asked that in my old place on Cedar Street. Hiding in the dark never worked. Let the warm bulb glow beside you, and let the moon hit the glass.",
+      "sfx_plan": [
+        {
+          "id": "s04_lamp_click",
+          "query": "lamp switch click pull chain",
+          "offset_sec": 4.0,
+          "pan": -0.35,
+          "gain_db": -14,
+          "impact_physics": true
+        },
+        {
+          "id": "s04_curtain_open",
+          "query": "curtain sliding open fabric",
+          "offset_sec": 7.8,
+          "pan": 0.4,
+          "gain_db": -16,
+          "impact_physics": false
+        }
+      ],
+      "start_frame": 1776,
+      "duration_frames": 765,
+      "start_sec": 59.2,
+      "duration_sec": 25.5,
+      "voice_clips": [
+        {
+          "clip_id": "S04",
+          "file": "audio/voice/S04.mp3",
+          "local_start_sec": 0.15,
+          "global_start_sec": 59.35,
+          "duration_sec": 24.973,
+          "speed": 0.95
+        }
+      ],
+      "captions": [
+        {
+          "local_start_sec": 0.15,
+          "local_end_sec": 4.71,
+          "start_frame": 1780,
+          "end_frame": 1917,
+          "global_start_sec": 59.35,
+          "global_end_sec": 63.91,
+          "text": "Rule two sounds backwards, and every nerve will fight it.",
+          "lines": [
+            "Rule two sounds backwards, and every nerve",
+            "will fight it."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 4.95,
+          "local_end_sec": 9.77,
+          "start_frame": 1924,
+          "end_frame": 2069,
+          "global_start_sec": 64.15,
+          "global_end_sec": 68.97,
+          "text": "Turn your bedside lamp on, then slowly pull your curtains wide open.",
+          "lines": [
+            "Turn your bedside lamp on, then slowly",
+            "pull your curtains wide open."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 10.35,
+          "local_end_sec": 13.95,
+          "start_frame": 2086,
+          "end_frame": 2195,
+          "global_start_sec": 69.55,
+          "global_end_sec": 73.15,
+          "text": "Wait. Why light up your room when something is in the house?",
+          "lines": [
+            "Wait. Why light up your room when",
+            "something is in the house?"
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 14.55,
+          "local_end_sec": 17.21,
+          "start_frame": 2212,
+          "end_frame": 2292,
+          "global_start_sec": 73.75,
+          "global_end_sec": 76.41,
+          "text": "I asked that in my old place on Cedar Street.",
+          "lines": [
+            "I asked that in my old place on Cedar",
+            "Street."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 17.81,
+          "local_end_sec": 19.65,
+          "start_frame": 2310,
+          "end_frame": 2366,
+          "global_start_sec": 77.01,
+          "global_end_sec": 78.85,
+          "text": "Hiding in the dark never worked.",
+          "lines": [
+            "Hiding in the dark never worked."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 20.29,
+          "local_end_sec": 24.85,
+          "start_frame": 2385,
+          "end_frame": 2521,
+          "global_start_sec": 79.49,
+          "global_end_sec": 84.05,
+          "text": "Let the warm bulb glow beside you, and let the moon hit the glass.",
+          "lines": [
+            "Let the warm bulb glow beside you, and let",
+            "the moon hit the glass."
+          ],
+          "is_peak": false
+        }
+      ],
+      "sfx": [
+        {
+          "id": "s04_lamp_click",
+          "scene_id": "S04",
+          "file": "audio/sfx/s04_lamp_click.mp3",
+          "local_sec": 4.0,
+          "global_sec": 63.2,
+          "pan": -0.35,
+          "gain_db": -14.0,
+          "impact_physics": true
+        },
+        {
+          "id": "s04_curtain_open",
+          "scene_id": "S04",
+          "file": "audio/sfx/s04_curtain_open.mp3",
+          "local_sec": 7.8,
+          "global_sec": 67.0,
+          "pan": 0.4,
+          "gain_db": -16.0,
+          "impact_physics": false
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "component": "Scene05_Rule2_CrossingBeams",
+      "act": 2,
+      "beat_type": "rule_2_detail",
+      "title": "Where Two Opposite Lights Meet",
+      "tension": 0.5,
+      "tts_speed": 0.95,
+      "shot_size": "establishing",
+      "camera_move": "slow_push",
+      "foreground_prop": "headboard_left",
+      "hero_hook": "Wide dual-temperature composition where dim warm tungsten and cold slate moonlight cross over the oak planks.",
+      "padding_before_sec": 0.15,
+      "padding_after_sec": 0.35,
+      "narration": "Look at your floorboards once both lights shine together. Cold blue moonlight from the window meets the warm pool from your lamp. Where those two beams cross, the oak planks wash nearly clean. Keep the curtains open until sunrise, and keep both lights steady from opposite walls.",
+      "sfx_plan": [
+        {
+          "id": "s05_night_wind",
+          "query": "soft night wind outside window",
+          "offset_sec": 5.0,
+          "pan": 0.35,
+          "gain_db": -18,
+          "impact_physics": false
+        }
+      ],
+      "start_frame": 2541,
+      "duration_frames": 638,
+      "start_sec": 84.7,
+      "duration_sec": 21.267,
+      "voice_clips": [
+        {
+          "clip_id": "S05",
+          "file": "audio/voice/S05.mp3",
+          "local_start_sec": 0.15,
+          "global_start_sec": 84.85,
+          "duration_sec": 20.741,
+          "speed": 0.95
+        }
+      ],
+      "captions": [
+        {
+          "local_start_sec": 0.15,
+          "local_end_sec": 3.75,
+          "start_frame": 2545,
+          "end_frame": 2653,
+          "global_start_sec": 84.85,
+          "global_end_sec": 88.45,
+          "text": "Look at your floorboards once both lights shine together.",
+          "lines": [
+            "Look at your floorboards once both lights",
+            "shine together."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 4.47,
+          "local_end_sec": 9.19,
+          "start_frame": 2675,
+          "end_frame": 2817,
+          "global_start_sec": 89.17,
+          "global_end_sec": 93.89,
+          "text": "Cold blue moonlight from the window meets the warm pool from your lamp.",
+          "lines": [
+            "Cold blue moonlight from the window meets",
+            "the warm pool from your lamp."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 9.91,
+          "local_end_sec": 14.47,
+          "start_frame": 2838,
+          "end_frame": 2975,
+          "global_start_sec": 94.61,
+          "global_end_sec": 99.17,
+          "text": "Where those two beams cross, the oak planks wash nearly clean.",
+          "lines": [
+            "Where those two beams cross, the oak",
+            "planks wash nearly clean."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 15.13,
+          "local_end_sec": 19.763,
+          "start_frame": 2995,
+          "end_frame": 3134,
+          "global_start_sec": 99.83,
+          "global_end_sec": 104.463,
+          "text": "Keep the curtains open until sunrise, and keep both lights steady from",
+          "lines": [
+            "Keep the curtains open until sunrise, and",
+            "keep both lights steady from"
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 19.83,
+          "local_end_sec": 20.93,
+          "start_frame": 3136,
+          "end_frame": 3169,
+          "global_start_sec": 104.53,
+          "global_end_sec": 105.63,
+          "text": "opposite walls.",
+          "lines": [
+            "opposite walls."
+          ],
+          "is_peak": false
+        }
+      ],
+      "sfx": [
+        {
+          "id": "s05_night_wind",
+          "scene_id": "S05",
+          "file": "audio/sfx/s05_night_wind.mp3",
+          "local_sec": 5.0,
+          "global_sec": 89.7,
+          "pan": 0.35,
+          "gain_db": -18.0,
+          "impact_physics": false
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "component": "Scene06_Rule3_MiloAnchor",
+      "act": 2,
+      "beat_type": "rule_3_anchor",
+      "title": "Rule 3 \u2014 Watch Where Your Dog Looks",
+      "tension": 0.54,
+      "tts_speed": 0.95,
+      "shot_size": "domestic_medium",
+      "camera_move": "lateral_dolly",
+      "foreground_prop": "bedpost_right",
+      "hero_hook": "Old hound Milo presses against the bedframe in the bright overlap of both cones, staring silently away from the door.",
+      "padding_before_sec": 0.15,
+      "padding_after_sec": 0.35,
+      "narration": "Rule three is about your dog, if one sleeps inside your room. My old hound Milo lies on the rug right where both lights meet. If your dog wakes at three and does not bark, watch his eyes. He will not stare at the cracked door. He presses against your bedframe and stares silently across the room.",
+      "sfx_plan": [
+        {
+          "id": "s06_collar_clink",
+          "query": "small metal key clink quiet",
+          "offset_sec": 5.8,
+          "pan": 0.12,
+          "gain_db": -17,
+          "impact_physics": false
+        }
+      ],
+      "start_frame": 3179,
+      "duration_frames": 670,
+      "start_sec": 105.967,
+      "duration_sec": 22.333,
+      "voice_clips": [
+        {
+          "clip_id": "S06",
+          "file": "audio/voice/S06.mp3",
+          "local_start_sec": 0.15,
+          "global_start_sec": 106.117,
+          "duration_sec": 21.812,
+          "speed": 0.95
+        }
+      ],
+      "captions": [
+        {
+          "local_start_sec": 0.15,
+          "local_end_sec": 5.07,
+          "start_frame": 3183,
+          "end_frame": 3331,
+          "global_start_sec": 106.117,
+          "global_end_sec": 111.037,
+          "text": "Rule three is about your dog, if one sleeps inside your room.",
+          "lines": [
+            "Rule three is about your dog, if one",
+            "sleeps inside your room."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 5.67,
+          "local_end_sec": 9.61,
+          "start_frame": 3349,
+          "end_frame": 3467,
+          "global_start_sec": 111.637,
+          "global_end_sec": 115.577,
+          "text": "My old hound Milo lies on the rug right where both lights meet.",
+          "lines": [
+            "My old hound Milo lies on the rug right",
+            "where both lights meet."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 10.25,
+          "local_end_sec": 14.21,
+          "start_frame": 3487,
+          "end_frame": 3605,
+          "global_start_sec": 116.217,
+          "global_end_sec": 120.177,
+          "text": "If your dog wakes at three and does not bark, watch his eyes.",
+          "lines": [
+            "If your dog wakes at three and does not",
+            "bark, watch his eyes."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 14.71,
+          "local_end_sec": 16.69,
+          "start_frame": 3620,
+          "end_frame": 3680,
+          "global_start_sec": 120.677,
+          "global_end_sec": 122.657,
+          "text": "He will not stare at the cracked door.",
+          "lines": [
+            "He will not stare at the cracked door."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 17.25,
+          "local_end_sec": 21.69,
+          "start_frame": 3697,
+          "end_frame": 3830,
+          "global_start_sec": 123.217,
+          "global_end_sec": 127.657,
+          "text": "He presses against your bedframe and stares silently across the room.",
+          "lines": [
+            "He presses against your bedframe and",
+            "stares silently across the room."
+          ],
+          "is_peak": false
+        }
+      ],
+      "sfx": [
+        {
+          "id": "s06_collar_clink",
+          "scene_id": "S06",
+          "file": "audio/sfx/s06_collar_clink.mp3",
+          "local_sec": 5.8,
+          "global_sec": 111.767,
+          "pan": 0.12,
+          "gain_db": -17.0,
+          "impact_physics": false
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "component": "Scene07_Rule3_HoldHisSpot",
+      "act": 2,
+      "beat_type": "rule_3_detail",
+      "title": "Let Him Hold His Ground",
+      "tension": 0.56,
+      "tts_speed": 0.95,
+      "shot_size": "tight_closeup",
+      "camera_move": "slow_push",
+      "foreground_prop": "blanket_fold_left",
+      "hero_hook": "Narrator hand halts an anticipation reach over the bed edge while Milo stays motionless on the lit rug.",
+      "padding_before_sec": 0.15,
+      "padding_after_sec": 0.35,
+      "narration": "Do not whisper his name. Do not reach down to pat him or pull him onto the bed. Calling him makes him leave that lit patch of rug. Lying dead still right between those two beams, he is keeping you both breathing. Let him hold his spot.",
+      "sfx_plan": [
+        {
+          "id": "s07_cloth_shift",
+          "query": "soft blanket cloth rustle",
+          "offset_sec": 4.0,
+          "pan": -0.22,
+          "gain_db": -17,
+          "impact_physics": false
+        }
+      ],
+      "start_frame": 3849,
+      "duration_frames": 524,
+      "start_sec": 128.3,
+      "duration_sec": 17.467,
+      "voice_clips": [
+        {
+          "clip_id": "S07",
+          "file": "audio/voice/S07.mp3",
+          "local_start_sec": 0.15,
+          "global_start_sec": 128.45,
+          "duration_sec": 16.953,
+          "speed": 0.95
+        }
+      ],
+      "captions": [
+        {
+          "local_start_sec": 0.15,
+          "local_end_sec": 2.15,
+          "start_frame": 3853,
+          "end_frame": 3913,
+          "global_start_sec": 128.45,
+          "global_end_sec": 130.45,
+          "text": "Do not whisper his name.",
+          "lines": [
+            "Do not whisper his name."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 2.49,
+          "local_end_sec": 5.63,
+          "start_frame": 3924,
+          "end_frame": 4018,
+          "global_start_sec": 130.79,
+          "global_end_sec": 133.93,
+          "text": "Do not reach down to pat him or pull him onto the bed.",
+          "lines": [
+            "Do not reach down to pat him or pull him",
+            "onto the bed."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 6.53,
+          "local_end_sec": 9.19,
+          "start_frame": 4045,
+          "end_frame": 4125,
+          "global_start_sec": 134.83,
+          "global_end_sec": 137.49,
+          "text": "Calling him makes him leave that lit patch of rug.",
+          "lines": [
+            "Calling him makes him leave that lit patch",
+            "of rug."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 9.85,
+          "local_end_sec": 14.403,
+          "start_frame": 4145,
+          "end_frame": 4281,
+          "global_start_sec": 138.15,
+          "global_end_sec": 142.703,
+          "text": "Lying dead still right between those two beams, he is keeping you both",
+          "lines": [
+            "Lying dead still right between those two",
+            "beams, he is keeping you both"
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 14.47,
+          "local_end_sec": 16.85,
+          "start_frame": 4283,
+          "end_frame": 4354,
+          "global_start_sec": 142.77,
+          "global_end_sec": 145.15,
+          "text": "breathing. Let him hold his spot.",
+          "lines": [
+            "breathing. Let him hold his spot."
+          ],
+          "is_peak": false
+        }
+      ],
+      "sfx": [
+        {
+          "id": "s07_cloth_shift",
+          "scene_id": "S07",
+          "file": "audio/sfx/s07_cloth_shift.mp3",
+          "local_sec": 4.0,
+          "global_sec": 132.3,
+          "pan": -0.22,
+          "gain_db": -17.0,
+          "impact_physics": false
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "component": "Scene08_Rule4_ThirdStair",
+      "act": 3,
+      "beat_type": "rule_4",
+      "title": "Rule 4 \u2014 The Third Oak Stair",
+      "tension": 0.66,
+      "tts_speed": 0.94,
+      "shot_size": "stairwell_cutaway",
+      "camera_move": "vertical_drift",
+      "foreground_prop": "banister_post_left",
+      "hero_hook": "Moonlit watertight oak staircase creaks downward as a dry rain jacket sways softly on its hallway hook.",
+      "padding_before_sec": 0.15,
+      "padding_after_sec": 0.35,
+      "narration": "Rule four starts around 3:08, when the rain slows. Out in the hall, the third oak stair creaks once. Then the fourth step below it. Slow, heavy weight moving down toward the kitchen. Outside your door, your dry rain jacket sways once on its hook, though the front lock never turned.",
+      "sfx_plan": [
+        {
+          "id": "s08_stair_creak_1",
+          "query": "wooden stair creak slow step",
+          "offset_sec": 4.8,
+          "pan": -0.15,
+          "gain_db": -14,
+          "impact_physics": true
+        },
+        {
+          "id": "s08_stair_creak_2",
+          "query": "old wooden floor creak low",
+          "offset_sec": 9.8,
+          "pan": -0.32,
+          "gain_db": -15,
+          "impact_physics": true
+        }
+      ],
+      "start_frame": 4373,
+      "duration_frames": 689,
+      "start_sec": 145.767,
+      "duration_sec": 22.967,
+      "voice_clips": [
+        {
+          "clip_id": "S08",
+          "file": "audio/voice/S08.mp3",
+          "local_start_sec": 0.15,
+          "global_start_sec": 145.917,
+          "duration_sec": 22.439,
+          "speed": 0.94
+        }
+      ],
+      "captions": [
+        {
+          "local_start_sec": 0.15,
+          "local_end_sec": 4.35,
+          "start_frame": 4377,
+          "end_frame": 4504,
+          "global_start_sec": 145.917,
+          "global_end_sec": 150.117,
+          "text": "Rule four starts around 3:08, when the rain slows.",
+          "lines": [
+            "Rule four starts around 3:08, when the",
+            "rain slows."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 5.25,
+          "local_end_sec": 8.83,
+          "start_frame": 4531,
+          "end_frame": 4638,
+          "global_start_sec": 151.017,
+          "global_end_sec": 154.597,
+          "text": "Out in the hall, the third oak stair creaks once.",
+          "lines": [
+            "Out in the hall, the third oak stair",
+            "creaks once."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 9.31,
+          "local_end_sec": 11.25,
+          "start_frame": 4652,
+          "end_frame": 4711,
+          "global_start_sec": 155.077,
+          "global_end_sec": 157.017,
+          "text": "Then the fourth step below it.",
+          "lines": [
+            "Then the fourth step below it."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 11.71,
+          "local_end_sec": 14.87,
+          "start_frame": 4724,
+          "end_frame": 4819,
+          "global_start_sec": 157.477,
+          "global_end_sec": 160.637,
+          "text": "Slow, heavy weight moving down toward the kitchen.",
+          "lines": [
+            "Slow, heavy weight moving down toward the",
+            "kitchen."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 15.83,
+          "local_end_sec": 20.19,
+          "start_frame": 4848,
+          "end_frame": 4979,
+          "global_start_sec": 161.597,
+          "global_end_sec": 165.957,
+          "text": "Outside your door, your dry rain jacket sways once on its hook,",
+          "lines": [
+            "Outside your door, your dry rain jacket",
+            "sways once on its hook,"
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 20.63,
+          "local_end_sec": 22.33,
+          "start_frame": 4992,
+          "end_frame": 5043,
+          "global_start_sec": 166.397,
+          "global_end_sec": 168.097,
+          "text": "though the front lock never turned.",
+          "lines": [
+            "though the front lock never turned."
+          ],
+          "is_peak": false
+        }
+      ],
+      "sfx": [
+        {
+          "id": "s08_stair_creak_1",
+          "scene_id": "S08",
+          "file": "audio/sfx/s08_stair_creak_1.mp3",
+          "local_sec": 4.8,
+          "global_sec": 150.567,
+          "pan": -0.15,
+          "gain_db": -14.0,
+          "impact_physics": true
+        },
+        {
+          "id": "s08_stair_creak_2",
+          "scene_id": "S08",
+          "file": "audio/sfx/s08_stair_creak_2.mp3",
+          "local_sec": 9.8,
+          "global_sec": 155.567,
+          "pan": -0.32,
+          "gain_db": -15.0,
+          "impact_physics": true
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "component": "Scene09_Rule4_LampChain",
+      "act": 3,
+      "beat_type": "rule_4_detail",
+      "title": "The Swaying Brass Chain",
+      "tension": 0.74,
+      "tts_speed": 0.94,
+      "shot_size": "tight_closeup",
+      "camera_move": "slow_push",
+      "foreground_prop": "lampshade_edge_left",
+      "hero_hook": "Inside the shut bedroom, the bedside lamp's brass pull-chain gently swings on its own as ceiling fan blades slice the background.",
+      "padding_before_sec": 0.15,
+      "padding_after_sec": 0.35,
+      "narration": "Do not turn off your lamp when those steps fade downstairs. That sound on the stairs is only meant to make you relax and fall back asleep. Look at the brass chain hanging under your lamp shade. Watch it sway gently inside your shut room. Ask how footsteps downstairs moved a chain beside your pillow.",
+      "sfx_plan": [
+        {
+          "id": "s09_chain_clink",
+          "query": "tiny metal chain clink rattle",
+          "offset_sec": 10.2,
+          "pan": -0.28,
+          "gain_db": -15,
+          "impact_physics": true
+        }
+      ],
+      "start_frame": 5062,
+      "duration_frames": 656,
+      "start_sec": 168.733,
+      "duration_sec": 21.867,
+      "voice_clips": [
+        {
+          "clip_id": "S09",
+          "file": "audio/voice/S09.mp3",
+          "local_start_sec": 0.15,
+          "global_start_sec": 168.883,
+          "duration_sec": 21.342,
+          "speed": 0.94
+        }
+      ],
+      "captions": [
+        {
+          "local_start_sec": 0.15,
+          "local_end_sec": 3.75,
+          "start_frame": 5066,
+          "end_frame": 5174,
+          "global_start_sec": 168.883,
+          "global_end_sec": 172.483,
+          "text": "Do not turn off your lamp when those steps fade downstairs.",
+          "lines": [
+            "Do not turn off your lamp when those steps",
+            "fade downstairs."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 4.73,
+          "local_end_sec": 9.07,
+          "start_frame": 5204,
+          "end_frame": 5334,
+          "global_start_sec": 173.463,
+          "global_end_sec": 177.803,
+          "text": "That sound on the stairs is only meant to make you relax and fall back asleep.",
+          "lines": [
+            "That sound on the stairs is only meant to",
+            "make you relax and fall back asleep."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 9.99,
+          "local_end_sec": 13.643,
+          "start_frame": 5362,
+          "end_frame": 5471,
+          "global_start_sec": 178.723,
+          "global_end_sec": 182.377,
+          "text": "Look at the brass chain hanging under your lamp shade.",
+          "lines": [
+            "Look at the brass chain hanging under your",
+            "lamp shade."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 13.71,
+          "local_end_sec": 16.53,
+          "start_frame": 5473,
+          "end_frame": 5558,
+          "global_start_sec": 182.443,
+          "global_end_sec": 185.263,
+          "text": "Watch it sway gently inside your shut room.",
+          "lines": [
+            "Watch it sway gently inside your shut",
+            "room."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 17.29,
+          "local_end_sec": 21.17,
+          "start_frame": 5581,
+          "end_frame": 5697,
+          "global_start_sec": 186.023,
+          "global_end_sec": 189.903,
+          "text": "Ask how footsteps downstairs moved a chain beside your pillow.",
+          "lines": [
+            "Ask how footsteps downstairs moved a chain",
+            "beside your pillow."
+          ],
+          "is_peak": false
+        }
+      ],
+      "sfx": [
+        {
+          "id": "s09_chain_clink",
+          "scene_id": "S09",
+          "file": "audio/sfx/s09_chain_clink.mp3",
+          "local_sec": 10.2,
+          "global_sec": 178.933,
+          "pan": -0.28,
+          "gain_db": -15.0,
+          "impact_physics": true
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "component": "Scene10_Rule5_UnderBed",
+      "act": 3,
+      "beat_type": "rule_5",
+      "title": "Rule 5 \u2014 Never Reach Down",
+      "tension": 0.82,
+      "tts_speed": 0.94,
+      "shot_size": "low_angle_macro",
+      "camera_move": "slow_push",
+      "foreground_prop": "mattress_edge_top",
+      "hero_hook": "Low macro floor view as a fallen phone lands inches from the pitch-black strip beneath the bedframe; fingers pull back just in time.",
+      "padding_before_sec": 0.15,
+      "padding_after_sec": 0.35,
+      "narration": "Rule five is simple, and hard to keep. If your phone or blanket slips onto the floorboards, leave it until morning. Never hang a bare hand over the mattress to feel for it. Your lamp lights the bed. The moon washes the rug. Neither beam reaches the thin black strip under your bedframe.",
+      "sfx_plan": [
+        {
+          "id": "s10_object_drop",
+          "query": "small dull thud wooden floor",
+          "offset_sec": 4.4,
+          "pan": 0.08,
+          "gain_db": -14,
+          "impact_physics": true
+        },
+        {
+          "id": "s10_wood_groan",
+          "query": "dark wooden house creak subtle",
+          "offset_sec": 11.5,
+          "pan": -0.18,
+          "gain_db": -16,
+          "impact_physics": true
+        }
+      ],
+      "start_frame": 5718,
+      "duration_frames": 647,
+      "start_sec": 190.6,
+      "duration_sec": 21.567,
+      "voice_clips": [
+        {
+          "clip_id": "S10",
+          "file": "audio/voice/S10.mp3",
+          "local_start_sec": 0.15,
+          "global_start_sec": 190.75,
+          "duration_sec": 21.055,
+          "speed": 0.94
+        }
+      ],
+      "captions": [
+        {
+          "local_start_sec": 0.15,
+          "local_end_sec": 3.11,
+          "start_frame": 5722,
+          "end_frame": 5811,
+          "global_start_sec": 190.75,
+          "global_end_sec": 193.71,
+          "text": "Rule five is simple, and hard to keep.",
+          "lines": [
+            "Rule five is simple, and hard to keep."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 3.67,
+          "local_end_sec": 6.53,
+          "start_frame": 5828,
+          "end_frame": 5914,
+          "global_start_sec": 194.27,
+          "global_end_sec": 197.13,
+          "text": "If your phone or blanket slips onto the floorboards,",
+          "lines": [
+            "If your phone or blanket slips onto the",
+            "floorboards,"
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 7.15,
+          "local_end_sec": 8.25,
+          "start_frame": 5932,
+          "end_frame": 5966,
+          "global_start_sec": 197.75,
+          "global_end_sec": 198.85,
+          "text": "leave it until morning.",
+          "lines": [
+            "leave it until morning."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 8.87,
+          "local_end_sec": 12.15,
+          "start_frame": 5984,
+          "end_frame": 6082,
+          "global_start_sec": 199.47,
+          "global_end_sec": 202.75,
+          "text": "Never hang a bare hand over the mattress to feel for it.",
+          "lines": [
+            "Never hang a bare hand over the mattress",
+            "to feel for it."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 12.67,
+          "local_end_sec": 14.19,
+          "start_frame": 6098,
+          "end_frame": 6144,
+          "global_start_sec": 203.27,
+          "global_end_sec": 204.79,
+          "text": "Your lamp lights the bed.",
+          "lines": [
+            "Your lamp lights the bed."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 14.75,
+          "local_end_sec": 16.27,
+          "start_frame": 6160,
+          "end_frame": 6206,
+          "global_start_sec": 205.35,
+          "global_end_sec": 206.87,
+          "text": "The moon washes the rug.",
+          "lines": [
+            "The moon washes the rug."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 17.05,
+          "local_end_sec": 20.61,
+          "start_frame": 6229,
+          "end_frame": 6336,
+          "global_start_sec": 207.65,
+          "global_end_sec": 211.21,
+          "text": "Neither beam reaches the thin black strip under your bedframe.",
+          "lines": [
+            "Neither beam reaches the thin black strip",
+            "under your bedframe."
+          ],
+          "is_peak": false
+        }
+      ],
+      "sfx": [
+        {
+          "id": "s10_object_drop",
+          "scene_id": "S10",
+          "file": "audio/sfx/s10_object_drop.mp3",
+          "local_sec": 4.4,
+          "global_sec": 195.0,
+          "pan": 0.08,
+          "gain_db": -14.0,
+          "impact_physics": true
+        },
+        {
+          "id": "s10_wood_groan",
+          "scene_id": "S10",
+          "file": "audio/sfx/s10_wood_groan.mp3",
+          "local_sec": 11.5,
+          "global_sec": 202.1,
+          "pan": -0.18,
+          "gain_db": -16.0,
+          "impact_physics": true
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "component": "Scene11_MidTurn_Slip",
+      "act": 4,
+      "beat_type": "mid_turn_slip",
+      "title": "Three Steps Past the Doorframe",
+      "tension": 0.95,
+      "tts_speed": 0.92,
+      "shot_size": "hallway_cutaway",
+      "camera_move": "peak_freeze",
+      "foreground_prop": "doorframe_right",
+      "hero_hook": "Narrator breaks calm recounting her sister stepping into the hall \u2014 cut abruptly by a 1.8s dead-air silence, electrical bulb dip, and frozen shadow.",
+      "padding_before_sec": 0.2,
+      "padding_after_sec": 0.5,
+      "dead_air_gap_sec": 1.8,
+      "narration_segments": [
+        {
+          "clip_id": "S11a",
+          "text": "You might think you can bolt down the hall, flip every switch on, and wait in the kitchen. My sister tried that last winter. She got three steps past her door before the hallway bulb\u2014"
+        },
+        {
+          "clip_id": "S11b",
+          "text": "Sorry. Forget the hallway. Keep your hands on the blanket, and keep both lights on."
+        }
+      ],
+      "sfx_plan": [
+        {
+          "id": "s11_switch_click",
+          "query": "wall light switch click",
+          "offset_sec": 3.5,
+          "pan": -0.12,
+          "gain_db": -15,
+          "impact_physics": false
+        },
+        {
+          "id": "s11_bulb_dip",
+          "query": "fluorescent light buzz flicker short",
+          "offset_sec": 11.0,
+          "pan": 0.0,
+          "gain_db": -15,
+          "impact_physics": true,
+          "anchor_before_dead_air_sec": 0.35
+        }
+      ],
+      "dead_air_local_start_sec": 12.371,
+      "dead_air_local_end_sec": 14.171,
+      "start_frame": 6365,
+      "duration_frames": 621,
+      "start_sec": 212.167,
+      "duration_sec": 20.7,
+      "voice_clips": [
+        {
+          "clip_id": "S11a",
+          "file": "audio/voice/S11a.mp3",
+          "local_start_sec": 0.2,
+          "global_start_sec": 212.367,
+          "duration_sec": 12.121,
+          "speed": 0.92
+        },
+        {
+          "clip_id": "S11b",
+          "file": "audio/voice/S11b.mp3",
+          "local_start_sec": 14.221,
+          "global_start_sec": 226.387,
+          "duration_sec": 5.956,
+          "speed": 0.92
+        }
+      ],
+      "captions": [
+        {
+          "local_start_sec": 0.2,
+          "local_end_sec": 4.233,
+          "start_frame": 6371,
+          "end_frame": 6492,
+          "global_start_sec": 212.367,
+          "global_end_sec": 216.4,
+          "text": "You might think you can bolt down the hall, flip every switch on,",
+          "lines": [
+            "You might think you can bolt down the",
+            "hall, flip every switch on,"
+          ],
+          "is_peak": true
+        },
+        {
+          "local_start_sec": 4.3,
+          "local_end_sec": 5.443,
+          "start_frame": 6494,
+          "end_frame": 6528,
+          "global_start_sec": 216.467,
+          "global_end_sec": 217.61,
+          "text": "and wait in the kitchen.",
+          "lines": [
+            "and wait in the kitchen."
+          ],
+          "is_peak": true
+        },
+        {
+          "local_start_sec": 6.08,
+          "local_end_sec": 7.8,
+          "start_frame": 6547,
+          "end_frame": 6599,
+          "global_start_sec": 218.247,
+          "global_end_sec": 219.967,
+          "text": "My sister tried that last winter.",
+          "lines": [
+            "My sister tried that last winter."
+          ],
+          "is_peak": true
+        },
+        {
+          "local_start_sec": 8.36,
+          "local_end_sec": 12.06,
+          "start_frame": 6616,
+          "end_frame": 6727,
+          "global_start_sec": 220.527,
+          "global_end_sec": 224.227,
+          "text": "She got three steps past her door before the hallway bulb\u2014",
+          "lines": [
+            "She got three steps past her door before",
+            "the hallway bulb\u2014"
+          ],
+          "is_peak": true
+        },
+        {
+          "local_start_sec": 14.221,
+          "local_end_sec": 16.181,
+          "start_frame": 6792,
+          "end_frame": 6850,
+          "global_start_sec": 226.387,
+          "global_end_sec": 228.347,
+          "text": "Sorry. Forget the hallway.",
+          "lines": [
+            "Sorry. Forget the hallway."
+          ],
+          "is_peak": true
+        },
+        {
+          "local_start_sec": 16.661,
+          "local_end_sec": 19.981,
+          "start_frame": 6865,
+          "end_frame": 6964,
+          "global_start_sec": 228.827,
+          "global_end_sec": 232.147,
+          "text": "Keep your hands on the blanket, and keep both lights on.",
+          "lines": [
+            "Keep your hands on the blanket, and keep",
+            "both lights on."
+          ],
+          "is_peak": true
+        }
+      ],
+      "sfx": [
+        {
+          "id": "s11_switch_click",
+          "scene_id": "S11",
+          "file": "audio/sfx/s11_switch_click.mp3",
+          "local_sec": 3.5,
+          "global_sec": 215.667,
+          "pan": -0.12,
+          "gain_db": -15.0,
+          "impact_physics": false
+        },
+        {
+          "id": "s11_bulb_dip",
+          "scene_id": "S11",
+          "file": "audio/sfx/s11_bulb_dip.mp3",
+          "local_sec": 12.021,
+          "global_sec": 224.188,
+          "pan": 0.0,
+          "gain_db": -15.0,
+          "impact_physics": true
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "component": "Scene12_FalseRelief",
+      "act": 4,
+      "beat_type": "false_relief",
+      "title": "4:15 A.M. \u2014 Soft Mist & Passing Headlights",
+      "tension": 0.2,
+      "tts_speed": 0.92,
+      "shot_size": "establishing",
+      "camera_move": "lateral_dolly",
+      "foreground_prop": "window_mullion_right",
+      "hero_hook": "Quiet safety breath: passing car headlights sweep softly across the ceiling, Milo sighs and curls to sleep, warm bulb hums steady.",
+      "padding_before_sec": 0.35,
+      "padding_after_sec": 0.7,
+      "narration": "Around 4:15, the rain softens to mist. A passing car sweeps pale headlights across your upper wall, then fades down the street. The stairs go still. On the rug, Milo lets out one long sigh, curls his nose under his tail, and closes his eyes. Your shoulders drop. For ten quiet seconds, it feels like you made it.",
+      "sfx_plan": [
+        {
+          "id": "s12_car_pass",
+          "query": "distant car passing wet road night",
+          "offset_sec": 3.2,
+          "pan": -0.25,
+          "gain_db": -17,
+          "impact_physics": false
+        },
+        {
+          "id": "s12_soft_sigh",
+          "query": "soft quiet breath sigh exhale",
+          "offset_sec": 12.2,
+          "pan": 0.2,
+          "gain_db": -18,
+          "impact_physics": false
+        }
+      ],
+      "start_frame": 6986,
+      "duration_frames": 872,
+      "start_sec": 232.867,
+      "duration_sec": 29.067,
+      "voice_clips": [
+        {
+          "clip_id": "S12",
+          "file": "audio/voice/S12.mp3",
+          "local_start_sec": 0.35,
+          "global_start_sec": 233.217,
+          "duration_sec": 28.003,
+          "speed": 0.92
+        }
+      ],
+      "captions": [
+        {
+          "local_start_sec": 0.35,
+          "local_end_sec": 4.27,
+          "start_frame": 6996,
+          "end_frame": 7114,
+          "global_start_sec": 233.217,
+          "global_end_sec": 237.137,
+          "text": "Around 4:15, the rain softens to mist.",
+          "lines": [
+            "Around 4:15, the rain softens to mist."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 4.91,
+          "local_end_sec": 8.97,
+          "start_frame": 7133,
+          "end_frame": 7255,
+          "global_start_sec": 237.777,
+          "global_end_sec": 241.837,
+          "text": "A passing car sweeps pale headlights across your upper wall,",
+          "lines": [
+            "A passing car sweeps pale headlights",
+            "across your upper wall,"
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 9.43,
+          "local_end_sec": 10.89,
+          "start_frame": 7269,
+          "end_frame": 7313,
+          "global_start_sec": 242.297,
+          "global_end_sec": 243.757,
+          "text": "then fades down the street.",
+          "lines": [
+            "then fades down the street."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 11.59,
+          "local_end_sec": 13.15,
+          "start_frame": 7334,
+          "end_frame": 7380,
+          "global_start_sec": 244.457,
+          "global_end_sec": 246.017,
+          "text": "The stairs go still.",
+          "lines": [
+            "The stairs go still."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 13.85,
+          "local_end_sec": 20.063,
+          "start_frame": 7402,
+          "end_frame": 7588,
+          "global_start_sec": 246.717,
+          "global_end_sec": 252.93,
+          "text": "On the rug, Milo lets out one long sigh, curls his nose under his tail,",
+          "lines": [
+            "On the rug, Milo lets out one long sigh,",
+            "curls his nose under his tail,"
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 20.13,
+          "local_end_sec": 21.95,
+          "start_frame": 7590,
+          "end_frame": 7645,
+          "global_start_sec": 252.997,
+          "global_end_sec": 254.817,
+          "text": "and closes his eyes.",
+          "lines": [
+            "and closes his eyes."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 22.57,
+          "local_end_sec": 23.91,
+          "start_frame": 7663,
+          "end_frame": 7703,
+          "global_start_sec": 255.437,
+          "global_end_sec": 256.777,
+          "text": "Your shoulders drop.",
+          "lines": [
+            "Your shoulders drop."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 24.51,
+          "local_end_sec": 28.21,
+          "start_frame": 7721,
+          "end_frame": 7832,
+          "global_start_sec": 257.377,
+          "global_end_sec": 261.077,
+          "text": "For ten quiet seconds, it feels like you made it.",
+          "lines": [
+            "For ten quiet seconds, it feels like you",
+            "made it."
+          ],
+          "is_peak": false
+        }
+      ],
+      "sfx": [
+        {
+          "id": "s12_car_pass",
+          "scene_id": "S12",
+          "file": "audio/sfx/s12_car_pass.mp3",
+          "local_sec": 3.2,
+          "global_sec": 236.067,
+          "pan": -0.25,
+          "gain_db": -17.0,
+          "impact_physics": false
+        },
+        {
+          "id": "s12_soft_sigh",
+          "scene_id": "S12",
+          "file": "audio/sfx/s12_soft_sigh.mp3",
+          "local_sec": 12.2,
+          "global_sec": 245.067,
+          "pan": 0.2,
+          "gain_db": -18.0,
+          "impact_physics": false
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "component": "Scene13_RevealA_Realization",
+      "act": 5,
+      "beat_type": "reveal_a",
+      "title": "The Quiet Realization",
+      "tension": 0.48,
+      "tts_speed": 0.92,
+      "shot_size": "cutaway_diagram",
+      "camera_move": "lateral_dolly",
+      "foreground_prop": "none",
+      "hero_hook": "Full bedroom cutaway reveals both light cones interlocking across the planks, connecting Milo's gaze, the lamp chain, and the dark strip beneath the bed.",
+      "padding_before_sec": 0.35,
+      "padding_after_sec": 0.75,
+      "narration": "That is when it clicks. None of these rules kept something out of your room. Milo never watched the door. The brass chain moved beside you. Two lights from opposite walls left no solid shadow on the floor.",
+      "sfx_plan": [
+        {
+          "id": "s13_low_creak",
+          "query": "low wooden bed frame creak",
+          "offset_sec": 6.5,
+          "pan": 0.0,
+          "gain_db": -15,
+          "impact_physics": true
+        }
+      ],
+      "start_frame": 7858,
+      "duration_frames": 495,
+      "start_sec": 261.933,
+      "duration_sec": 16.5,
+      "voice_clips": [
+        {
+          "clip_id": "S13",
+          "file": "audio/voice/S13.mp3",
+          "local_start_sec": 0.35,
+          "global_start_sec": 262.283,
+          "duration_sec": 15.386,
+          "speed": 0.92
+        }
+      ],
+      "captions": [
+        {
+          "local_start_sec": 0.35,
+          "local_end_sec": 2.13,
+          "start_frame": 7868,
+          "end_frame": 7922,
+          "global_start_sec": 262.283,
+          "global_end_sec": 264.063,
+          "text": "That is when it clicks.",
+          "lines": [
+            "That is when it clicks."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 2.85,
+          "local_end_sec": 5.77,
+          "start_frame": 7944,
+          "end_frame": 8031,
+          "global_start_sec": 264.783,
+          "global_end_sec": 267.703,
+          "text": "None of these rules kept something out of your room.",
+          "lines": [
+            "None of these rules kept something out of",
+            "your room."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 6.43,
+          "local_end_sec": 7.87,
+          "start_frame": 8051,
+          "end_frame": 8094,
+          "global_start_sec": 268.363,
+          "global_end_sec": 269.803,
+          "text": "Milo never watched the door.",
+          "lines": [
+            "Milo never watched the door."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 8.59,
+          "local_end_sec": 11.01,
+          "start_frame": 8116,
+          "end_frame": 8188,
+          "global_start_sec": 270.523,
+          "global_end_sec": 272.943,
+          "text": "The brass chain moved beside you.",
+          "lines": [
+            "The brass chain moved beside you."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 11.35,
+          "local_end_sec": 15.43,
+          "start_frame": 8198,
+          "end_frame": 8321,
+          "global_start_sec": 273.283,
+          "global_end_sec": 277.363,
+          "text": "Two lights from opposite walls left no solid shadow on the floor.",
+          "lines": [
+            "Two lights from opposite walls left no",
+            "solid shadow on the floor."
+          ],
+          "is_peak": false
+        }
+      ],
+      "sfx": [
+        {
+          "id": "s13_low_creak",
+          "scene_id": "S13",
+          "file": "audio/sfx/s13_low_creak.mp3",
+          "local_sec": 6.5,
+          "global_sec": 268.433,
+          "pan": 0.0,
+          "gain_db": -15.0,
+          "impact_physics": true
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "component": "Scene14_RevealB_VisualProof",
+      "act": 5,
+      "beat_type": "reveal_b",
+      "title": "Pinned Flat Beneath the Bed",
+      "tension": 0.78,
+      "tts_speed": 0.92,
+      "shot_size": "domestic_medium",
+      "camera_move": "slow_push",
+      "foreground_prop": "bedpost_left",
+      "hero_hook": "Slow push-in as the bedside tungsten filament dims and a feathered pitch-black silhouette slowly peels upward from underneath the bedframe.",
+      "padding_before_sec": 0.35,
+      "padding_after_sec": 1.0,
+      "narration": "Whatever wakes here after two can only stand inside one unbroken shadow. All night, those crossing beams pinned it flat beneath your bed. Now look closely at the warm glass beside your pillow.",
+      "sfx_plan": [
+        {
+          "id": "s14_glass_tick",
+          "query": "small glass tick click quiet",
+          "offset_sec": 8.0,
+          "pan": -0.32,
+          "gain_db": -14,
+          "impact_physics": true
+        },
+        {
+          "id": "s14_wood_scrape",
+          "query": "soft slow wood scratch low",
+          "offset_sec": 12.8,
+          "pan": 0.12,
+          "gain_db": -16,
+          "impact_physics": false
+        }
+      ],
+      "start_frame": 8353,
+      "duration_frames": 525,
+      "start_sec": 278.433,
+      "duration_sec": 17.5,
+      "voice_clips": [
+        {
+          "clip_id": "S14",
+          "file": "audio/voice/S14.mp3",
+          "local_start_sec": 0.35,
+          "global_start_sec": 278.783,
+          "duration_sec": 16.144,
+          "speed": 0.92
+        }
+      ],
+      "captions": [
+        {
+          "local_start_sec": 0.35,
+          "local_end_sec": 6.45,
+          "start_frame": 8363,
+          "end_frame": 8546,
+          "global_start_sec": 278.783,
+          "global_end_sec": 284.883,
+          "text": "Whatever wakes here after two can only stand inside one unbroken shadow.",
+          "lines": [
+            "Whatever wakes here after two can only",
+            "stand inside one unbroken shadow."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 7.29,
+          "local_end_sec": 11.95,
+          "start_frame": 8572,
+          "end_frame": 8711,
+          "global_start_sec": 285.723,
+          "global_end_sec": 290.383,
+          "text": "All night, those crossing beams pinned it flat beneath your bed.",
+          "lines": [
+            "All night, those crossing beams pinned it",
+            "flat beneath your bed."
+          ],
+          "is_peak": false
+        },
+        {
+          "local_start_sec": 12.81,
+          "local_end_sec": 16.19,
+          "start_frame": 8737,
+          "end_frame": 8839,
+          "global_start_sec": 291.243,
+          "global_end_sec": 294.623,
+          "text": "Now look closely at the warm glass beside your pillow.",
+          "lines": [
+            "Now look closely at the warm glass beside",
+            "your pillow."
+          ],
+          "is_peak": false
+        }
+      ],
+      "sfx": [
+        {
+          "id": "s14_glass_tick",
+          "scene_id": "S14",
+          "file": "audio/sfx/s14_glass_tick.mp3",
+          "local_sec": 8.0,
+          "global_sec": 286.433,
+          "pan": -0.32,
+          "gain_db": -14.0,
+          "impact_physics": true
+        },
+        {
+          "id": "s14_wood_scrape",
+          "scene_id": "S14",
+          "file": "audio/sfx/s14_wood_scrape.mp3",
+          "local_sec": 12.8,
+          "global_sec": 291.233,
+          "pan": 0.12,
+          "gain_db": -16.0,
+          "impact_physics": false
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "component": "Scene15_RevealC_LastClick",
+      "act": 5,
+      "beat_type": "reveal_c",
+      "title": "If You Hear the Tiny Click",
+      "tension": 1.0,
+      "tts_speed": 0.92,
+      "shot_size": "tight_closeup",
+      "camera_move": "peak_freeze",
+      "foreground_prop": "lampshade_rim_left",
+      "hero_hook": "Filament pops dark with a tiny tinny click; cold moonlight throws one clean black shadow surging straight across the pillow into a 3.5s dead-air fade.",
+      "padding_before_sec": 0.35,
+      "padding_after_sec": 3.85,
+      "end_dead_air_sec": 3.5,
+      "narration": "Old bulbs never last until morning. When that filament burns out, the moon throws one clean shadow straight from under your bed to your pillow. If you hear a tiny click inside the glass, do not close your eyes.",
+      "sfx_plan": [
+        {
+          "id": "s15_filament_click",
+          "query": "light bulb pop filament click",
+          "offset_sec": 11.5,
+          "pan": -0.3,
+          "gain_db": -13,
+          "impact_physics": true,
+          "anchor_before_end_dead_air_sec": 0.35
+        }
+      ],
+      "dead_air_local_start_sec": 16.661,
+      "dead_air_local_end_sec": 20.161,
+      "start_frame": 8878,
+      "duration_frames": 605,
+      "start_sec": 295.933,
+      "duration_sec": 20.167,
+      "voice_clips": [
+        {
+          "clip_id": "S15",
+          "file": "audio/voice/S15.mp3",
+          "local_start_sec": 0.35,
+          "global_start_sec": 296.283,
+          "duration_sec": 15.961,
+          "speed": 0.92
+        }
+      ],
+      "captions": [
+        {
+          "local_start_sec": 0.35,
+          "local_end_sec": 3.13,
+          "start_frame": 8888,
+          "end_frame": 8972,
+          "global_start_sec": 296.283,
+          "global_end_sec": 299.063,
+          "text": "Old bulbs never last until morning.",
+          "lines": [
+            "Old bulbs never last until morning."
+          ],
+          "is_peak": true
+        },
+        {
+          "local_start_sec": 3.81,
+          "local_end_sec": 8.883,
+          "start_frame": 8992,
+          "end_frame": 9144,
+          "global_start_sec": 299.743,
+          "global_end_sec": 304.817,
+          "text": "When that filament burns out, the moon throws one clean shadow straight from",
+          "lines": [
+            "When that filament burns out, the moon",
+            "throws one clean shadow straight from"
+          ],
+          "is_peak": true
+        },
+        {
+          "local_start_sec": 8.95,
+          "local_end_sec": 10.57,
+          "start_frame": 9146,
+          "end_frame": 9195,
+          "global_start_sec": 304.883,
+          "global_end_sec": 306.503,
+          "text": "under your bed to your pillow.",
+          "lines": [
+            "under your bed to your pillow."
+          ],
+          "is_peak": true
+        },
+        {
+          "local_start_sec": 11.35,
+          "local_end_sec": 16.01,
+          "start_frame": 9218,
+          "end_frame": 9358,
+          "global_start_sec": 307.283,
+          "global_end_sec": 311.943,
+          "text": "If you hear a tiny click inside the glass, do not close your eyes.",
+          "lines": [
+            "If you hear a tiny click inside the glass,",
+            "do not close your eyes."
+          ],
+          "is_peak": true
+        }
+      ],
+      "sfx": [
+        {
+          "id": "s15_filament_click",
+          "scene_id": "S15",
+          "file": "audio/sfx/s15_filament_click.mp3",
+          "local_sec": 16.311,
+          "global_sec": 312.244,
+          "pan": -0.3,
+          "gain_db": -13.0,
+          "impact_physics": true
+        }
+      ]
+    }
+  ],
+  "timeline": {
+    "fps": 30,
+    "total_frames": 9483,
+    "total_duration_sec": 316.1,
+    "dead_air_windows": [
+      {
+        "id": "S11_mid_turn_dead_air",
+        "scene_id": "S11",
+        "local_start_sec": 12.371,
+        "local_end_sec": 14.171,
+        "global_start_sec": 224.537,
+        "global_end_sec": 226.337,
+        "duration_sec": 1.8
+      },
+      {
+        "id": "S15_ending_dead_air",
+        "scene_id": "S15",
+        "local_start_sec": 16.661,
+        "local_end_sec": 20.161,
+        "global_start_sec": 312.594,
+        "global_end_sec": 316.094,
+        "duration_sec": 3.5
+      }
+    ],
+    "sfx_events": [
+      {
+        "id": "s01_rain_tap",
+        "scene_id": "S01",
+        "file": "audio/sfx/s01_rain_tap.mp3",
+        "local_sec": 0.05,
+        "global_sec": 0.05,
+        "pan": 0.35,
+        "gain_db": -16.0,
+        "impact_physics": false
+      },
+      {
+        "id": "s01_door_slip",
+        "scene_id": "S01",
+        "file": "audio/sfx/s01_door_slip.mp3",
+        "local_sec": 6.5,
+        "global_sec": 6.5,
+        "pan": -0.35,
+        "gain_db": -15.0,
+        "impact_physics": true
+      },
+      {
+        "id": "s02_bed_rustle",
+        "scene_id": "S02",
+        "file": "audio/sfx/s02_bed_rustle.mp3",
+        "local_sec": 4.2,
+        "global_sec": 25.1,
+        "pan": 0.15,
+        "gain_db": -16.0,
+        "impact_physics": false
+      },
+      {
+        "id": "s03_wood_settle",
+        "scene_id": "S03",
+        "file": "audio/sfx/s03_wood_settle.mp3",
+        "local_sec": 7.5,
+        "global_sec": 48.967,
+        "pan": -0.25,
+        "gain_db": -15.0,
+        "impact_physics": true
+      },
+      {
+        "id": "s04_lamp_click",
+        "scene_id": "S04",
+        "file": "audio/sfx/s04_lamp_click.mp3",
+        "local_sec": 4.0,
+        "global_sec": 63.2,
+        "pan": -0.35,
+        "gain_db": -14.0,
+        "impact_physics": true
+      },
+      {
+        "id": "s04_curtain_open",
+        "scene_id": "S04",
+        "file": "audio/sfx/s04_curtain_open.mp3",
+        "local_sec": 7.8,
+        "global_sec": 67.0,
+        "pan": 0.4,
+        "gain_db": -16.0,
+        "impact_physics": false
+      },
+      {
+        "id": "s05_night_wind",
+        "scene_id": "S05",
+        "file": "audio/sfx/s05_night_wind.mp3",
+        "local_sec": 5.0,
+        "global_sec": 89.7,
+        "pan": 0.35,
+        "gain_db": -18.0,
+        "impact_physics": false
+      },
+      {
+        "id": "s06_collar_clink",
+        "scene_id": "S06",
+        "file": "audio/sfx/s06_collar_clink.mp3",
+        "local_sec": 5.8,
+        "global_sec": 111.767,
+        "pan": 0.12,
+        "gain_db": -17.0,
+        "impact_physics": false
+      },
+      {
+        "id": "s07_cloth_shift",
+        "scene_id": "S07",
+        "file": "audio/sfx/s07_cloth_shift.mp3",
+        "local_sec": 4.0,
+        "global_sec": 132.3,
+        "pan": -0.22,
+        "gain_db": -17.0,
+        "impact_physics": false
+      },
+      {
+        "id": "s08_stair_creak_1",
+        "scene_id": "S08",
+        "file": "audio/sfx/s08_stair_creak_1.mp3",
+        "local_sec": 4.8,
+        "global_sec": 150.567,
+        "pan": -0.15,
+        "gain_db": -14.0,
+        "impact_physics": true
+      },
+      {
+        "id": "s08_stair_creak_2",
+        "scene_id": "S08",
+        "file": "audio/sfx/s08_stair_creak_2.mp3",
+        "local_sec": 9.8,
+        "global_sec": 155.567,
+        "pan": -0.32,
+        "gain_db": -15.0,
+        "impact_physics": true
+      },
+      {
+        "id": "s09_chain_clink",
+        "scene_id": "S09",
+        "file": "audio/sfx/s09_chain_clink.mp3",
+        "local_sec": 10.2,
+        "global_sec": 178.933,
+        "pan": -0.28,
+        "gain_db": -15.0,
+        "impact_physics": true
+      },
+      {
+        "id": "s10_object_drop",
+        "scene_id": "S10",
+        "file": "audio/sfx/s10_object_drop.mp3",
+        "local_sec": 4.4,
+        "global_sec": 195.0,
+        "pan": 0.08,
+        "gain_db": -14.0,
+        "impact_physics": true
+      },
+      {
+        "id": "s10_wood_groan",
+        "scene_id": "S10",
+        "file": "audio/sfx/s10_wood_groan.mp3",
+        "local_sec": 11.5,
+        "global_sec": 202.1,
+        "pan": -0.18,
+        "gain_db": -16.0,
+        "impact_physics": true
+      },
+      {
+        "id": "s11_switch_click",
+        "scene_id": "S11",
+        "file": "audio/sfx/s11_switch_click.mp3",
+        "local_sec": 3.5,
+        "global_sec": 215.667,
+        "pan": -0.12,
+        "gain_db": -15.0,
+        "impact_physics": false
+      },
+      {
+        "id": "s11_bulb_dip",
+        "scene_id": "S11",
+        "file": "audio/sfx/s11_bulb_dip.mp3",
+        "local_sec": 12.021,
+        "global_sec": 224.188,
+        "pan": 0.0,
+        "gain_db": -15.0,
+        "impact_physics": true
+      },
+      {
+        "id": "s12_car_pass",
+        "scene_id": "S12",
+        "file": "audio/sfx/s12_car_pass.mp3",
+        "local_sec": 3.2,
+        "global_sec": 236.067,
+        "pan": -0.25,
+        "gain_db": -17.0,
+        "impact_physics": false
+      },
+      {
+        "id": "s12_soft_sigh",
+        "scene_id": "S12",
+        "file": "audio/sfx/s12_soft_sigh.mp3",
+        "local_sec": 12.2,
+        "global_sec": 245.067,
+        "pan": 0.2,
+        "gain_db": -18.0,
+        "impact_physics": false
+      },
+      {
+        "id": "s13_low_creak",
+        "scene_id": "S13",
+        "file": "audio/sfx/s13_low_creak.mp3",
+        "local_sec": 6.5,
+        "global_sec": 268.433,
+        "pan": 0.0,
+        "gain_db": -15.0,
+        "impact_physics": true
+      },
+      {
+        "id": "s14_glass_tick",
+        "scene_id": "S14",
+        "file": "audio/sfx/s14_glass_tick.mp3",
+        "local_sec": 8.0,
+        "global_sec": 286.433,
+        "pan": -0.32,
+        "gain_db": -14.0,
+        "impact_physics": true
+      },
+      {
+        "id": "s14_wood_scrape",
+        "scene_id": "S14",
+        "file": "audio/sfx/s14_wood_scrape.mp3",
+        "local_sec": 12.8,
+        "global_sec": 291.233,
+        "pan": 0.12,
+        "gain_db": -16.0,
+        "impact_physics": false
+      },
+      {
+        "id": "s15_filament_click",
+        "scene_id": "S15",
+        "file": "audio/sfx/s15_filament_click.mp3",
+        "local_sec": 16.311,
+        "global_sec": 312.244,
+        "pan": -0.3,
+        "gain_db": -13.0,
+        "impact_physics": true
+      }
+    ]
+  }
+}
