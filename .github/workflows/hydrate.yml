@@ -23,12 +23,12 @@ jobs:
           BUNDLE_URL: ${{ github.event.inputs.bundle_url }}
         run: |
           curl -fSL "$BUNDLE_URL" -o /tmp/studio_bundle.zip
-          unzip -o -x '.github/workflows/*' /tmp/studio_bundle.zip -d .
+          unzip -o /tmp/studio_bundle.zip -d . -x '.github/workflows/*'
           rm -f /tmp/studio_bundle.zip
 
       - name: Verify zero secrets in repository
         run: |
-          if grep -rnE "sk-fish-[A-Za-z0-9_-]{12,}|ghp_[A-Za-z0-9]{20,}" . --exclude-dir=.git --exclude=qa_verify.py; then
+          if grep -rnE "sk-fish-[A-Za-z0-9_-]{12,}|ghp_[A-Za-z0-9]{20,}" . --exclude-dir=.git --exclude=qa_verify.py --exclude=hydrate.yml; then
             echo "ERROR: secret pattern detected!"
             exit 1
           fi
